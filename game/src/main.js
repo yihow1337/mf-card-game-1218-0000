@@ -132,7 +132,8 @@ const fx = {
   lumen(side, amount) {
     playSound('lumen');
     const panel = panelOf(side);
-    floatText(stage, `+${amount} LUMEN`, panel.x + panel.w / 2, panel.y + panel.h - 8, { colour: '#7fe8ff', size: 20 });
+    // Rise into the open felt above the panel, so the Lumen row underneath stays readable.
+    floatText(stage, `+${amount} LUMEN`, panel.x + panel.w / 2, Math.max(44, panel.y - 10), { colour: '#7fe8ff', size: 20, vy: -34 });
   },
   draw(side, card) {
     if (side.key !== 'you') return;

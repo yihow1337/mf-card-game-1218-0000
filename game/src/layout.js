@@ -7,12 +7,12 @@ export const LANES = 4;
 
 export const LANE = { w: 152, h: 178, gap: 18 };
 export const CARD = { w: 146, h: 178 };
-export const HAND_CARD = { w: 142, h: 196 };
+export const HAND_CARD = { w: 142, h: 188 };
 
-const ROW_TOP = 132;      // the Warden's sigil row
-const BAND_TOP = 318;     // the Prism Row between the two sigil rows
-const ROW_BOTTOM = 400;   // your sigil row
-const HAND_TOP = 600;
+const ROW_TOP = 128;      // the Warden's sigil row
+const BAND_TOP = 316;     // the Prism Row between the two sigil rows
+const ROW_BOTTOM = 398;   // your sigil row
+const HAND_TOP = 592;     // your hand, clear of the control hints along the foot
 
 export const LANE_STRIP_W = LANES * LANE.w + (LANES - 1) * LANE.gap;
 export const LANE_X0 = Math.round((VIEW.w - LANE_STRIP_W) / 2);
