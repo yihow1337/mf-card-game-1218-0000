@@ -1,0 +1,55 @@
+/* Page chrome for LUMENFALL: the game draws itself on one canvas, so the page only has to centre
+   that canvas on a dark table and keep the browser's own furniture out of the way. */
+
+:root {
+  --void: #07050d;
+  --deep: #140b22;
+  --ember: #ffb45c;
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  height: 100%;
+  background: var(--void);
+  color: #e8dcff;
+  font-family: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+  overflow: hidden;
+}
+
+#stage {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background:
+    radial-gradient(1200px 760px at 50% 44%, #241539 0%, #120b20 52%, #07050d 100%);
+}
+
+#table {
+  display: block;
+  width: min(100vw, calc(100vh * 1.6));
+  height: min(100vh, calc(100vw / 1.6));
+  image-rendering: auto;
+  border-radius: 10px;
+  box-shadow: 0 0 0 1px #3a2a58, 0 30px 90px -20px #000, 0 0 140px -40px var(--ember);
+  cursor: default;
+  touch-action: none;
+}
+
+#table:focus { outline: none; }
+
+#table.is-pointing { cursor: pointer; }
+
+#fallback {
+  position: fixed;
+  inset: auto 0 2vh 0;
+  margin: 0;
+  text-align: center;
+  font-size: 14px;
+  color: #6b5a8c;
+}
+
+body.ready #fallback { display: none; }
